@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tienda</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>TIENDA VIRTUAL</h2>
+
+<input type="text" id="producto" placeholder="Producto">
+<br><br>
+
+<input type="number" id="precio" placeholder="Precio">
+<br><br>
+
+<input type="number" id="cantidad" placeholder="Cantidad">
+<br><br>
+
+<button onclick="comprar()">Comprar</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Compra {
+
+    constructor(producto, precio, cantidad){
+        this.producto = producto;
+        this.precio = parseFloat(precio);
+        this.cantidad = parseInt(cantidad);
+    }
+
+    subtotal(){
+        return this.precio * this.cantidad;
+    }
+
+    iva(){
+        return this.subtotal() * 0.19;
+    }
+
+    total(){
+        return this.subtotal() + this.iva();
+    }
+
+    validar(){
+
+        if(this.precio <= 0){
+            return "Precio inválido";
+        }
+
+        if(this.cantidad <= 0){
+            return "Cantidad inválida";
+        }
+
+        return "Total: " + this.total();
+    }
+}
+
+function comprar(){
+
+    let compra = new Compra(
+        document.getElementById("producto").value,
+        document.getElementById("precio").value,
+        document.getElementById("cantidad").value
+    );
+
+    document.getElementById("mensaje").innerHTML = compra.validar();
+}
+
+</script>
+
+</body>
+</html>

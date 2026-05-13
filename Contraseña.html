@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>CAMBIO DE CONTRASEÑA</h2>
+
+<input type="password" id="actual" placeholder="Actual">
+<br><br>
+
+<input type="password" id="nueva" placeholder="Nueva">
+<br><br>
+
+<input type="password" id="confirmar" placeholder="Confirmar">
+<br><br>
+
+<button onclick="cambiar()">Cambiar</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Password {
+
+    constructor(actual, nueva, confirmar){
+        this.actual = actual;
+        this.nueva = nueva;
+        this.confirmar = confirmar;
+    }
+
+    validar(){
+
+        if(this.nueva.length < 8){
+            return "Mínimo 8 caracteres";
+        }
+
+        if(this.nueva != this.confirmar){
+            return "No coinciden";
+        }
+
+        return "Contraseña cambiada";
+    }
+}
+
+function cambiar(){
+
+    let password = new Password(
+        document.getElementById("actual").value,
+        document.getElementById("nueva").value,
+        document.getElementById("confirmar").value
+    );
+
+    document.getElementById("mensaje").innerHTML = password.validar();
+}
+
+</script>
+
+</body>
+</html>

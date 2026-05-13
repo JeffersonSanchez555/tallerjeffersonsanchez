@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Médico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<h2>FORMULARIO MÉDICO</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<br><br>
+
+<input type="number" id="edad" placeholder="Edad">
+<br><br>
+
+<input type="number" id="peso" placeholder="Peso">
+<br><br>
+
+<input type="number" step="0.01" id="estatura" placeholder="Estatura">
+<br><br>
+
+<button onclick="calcular()">Calcular IMC</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Paciente {
+
+    constructor(nombre, edad, peso, estatura){
+        this.nombre = nombre;
+        this.edad = edad;
+        this.peso = peso;
+        this.estatura = estatura;
+    }
+
+    imc(){
+        return this.peso / (this.estatura * this.estatura);
+    }
+
+    clasificacion(){
+
+        let resultado = this.imc();
+
+        if(resultado < 18.5){
+            return "Bajo peso";
+        }
+
+        if(resultado >= 18.5 && resultado < 25){
+            return "Normal";
+        }
+
+        return "Sobrepeso";
+    }
+}
+
+function calcular(){
+
+    let paciente = new Paciente(
+        document.getElementById("nombre").value,
+        document.getElementById("edad").value,
+        document.getElementById("peso").value,
+        document.getElementById("estatura").value
+    );
+
+    document.getElementById("mensaje").innerHTML =
+    "IMC: " + paciente.imc().toFixed(2) +
+    " - " + paciente.clasificacion();
+}
+
+</script>
+
+</body>
+</html>

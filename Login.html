@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>LOGIN</h2>
+
+<input type="text" id="usuario" placeholder="Usuario">
+<br><br>
+
+<input type="password" id="clave" placeholder="Contraseña">
+<br><br>
+
+<button onclick="ingresar()">Ingresar</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Login {
+
+    constructor(usuario, clave){
+        this.usuario = usuario;
+        this.clave = clave;
+    }
+
+    validar(){
+
+        if(this.usuario == ""){
+            return "Usuario obligatorio";
+        }
+
+        if(this.clave == ""){
+            return "Contraseña obligatoria";
+        }
+
+        if(this.clave.length < 8){
+            return "Minimo 8 caracteres";
+        }
+
+        return "Acceso permitido";
+    }
+}
+
+function ingresar(){
+
+    let usuario = document.getElementById("usuario").value;
+    let clave = document.getElementById("clave").value;
+
+    let login = new Login(usuario, clave);
+
+    document.getElementById("mensaje").innerHTML = login.validar();
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario</title>
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <h2>FORMULARIO DE REGISTRO</h2>
+
+        <form id="formulario">
+
+            <input type="text" id="nombre" placeholder="Ingrese Su Nombre">
+            <div id="errornombre" class="error"></div>
+
+            <input type="email" id="mail" placeholder="Registrar Mail">
+            <div id="errormail" class="error"></div>
+
+            <input type="password" id="password" placeholder="Ingrese Contraseña">
+            <div id="errorpassword" class="error"></div>
+
+            <button type="submit">
+                <i>Registrar</i>
+            </button>
+
+        </form>
+
+        <div id="mensaje"></div>
+
+    </div>
+
+    <script src="validacion.js"></script>
+
+</body>
+</html>

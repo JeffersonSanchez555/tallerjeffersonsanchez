@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Empleado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>FORMULARIO EMPLEADO</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<br><br>
+
+<input type="text" id="cargo" placeholder="Cargo">
+<br><br>
+
+<input type="number" id="salario" placeholder="Salario">
+<br><br>
+
+<input type="number" id="extras" placeholder="Horas extras">
+<br><br>
+
+<button onclick="calcular()">Calcular</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Empleado {
+
+    constructor(nombre, cargo, salario, extras){
+        this.nombre = nombre;
+        this.cargo = cargo;
+        this.salario = parseFloat(salario);
+        this.extras = parseFloat(extras);
+    }
+
+    total(){
+        return this.salario + this.extras;
+    }
+
+    validar(){
+
+        if(this.salario <= 0){
+            return "Salario inválido";
+        }
+
+        if(this.extras < 0){
+            return "Horas extras inválidas";
+        }
+
+        return "Salario total: " + this.total();
+    }
+}
+
+function calcular(){
+
+    let empleado = new Empleado(
+        document.getElementById("nombre").value,
+        document.getElementById("cargo").value,
+        document.getElementById("salario").value,
+        document.getElementById("extras").value
+    );
+
+    document.getElementById("mensaje").innerHTML = empleado.validar();
+}
+
+</script>
+
+</body>
+</html>

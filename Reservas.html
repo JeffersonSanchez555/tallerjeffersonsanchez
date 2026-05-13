@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reservas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>SISTEMA DE RESERVAS</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<br><br>
+
+<input type="number" id="personas" placeholder="Número personas">
+<br><br>
+
+<input type="date" id="fecha">
+<br><br>
+
+<input type="time" id="hora">
+<br><br>
+
+<button onclick="reservar()">Reservar</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Reserva {
+
+    constructor(nombre, personas, fecha, hora){
+        this.nombre = nombre;
+        this.personas = personas;
+        this.fecha = fecha;
+        this.hora = hora;
+    }
+
+    validar(){
+
+        if(this.nombre == "" || this.personas == "" || this.fecha == "" || this.hora == ""){
+            return "Campos obligatorios";
+        }
+
+        if(this.personas <= 0){
+            return "Número inválido";
+        }
+
+        return "Reserva registrada";
+    }
+}
+
+function reservar(){
+
+    let reserva = new Reserva(
+        document.getElementById("nombre").value,
+        document.getElementById("personas").value,
+        document.getElementById("fecha").value,
+        document.getElementById("hora").value
+    );
+
+    document.getElementById("mensaje").innerHTML = reserva.validar();
+}
+
+</script>
+
+</body>
+</html>

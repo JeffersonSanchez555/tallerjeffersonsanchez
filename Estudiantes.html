@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>REGISTRO ESTUDIANTE</h2>
+
+<input type="text" id="nombre" placeholder="Nombre">
+<br><br>
+
+<input type="text" id="correo" placeholder="Correo">
+<br><br>
+
+<input type="number" id="edad" placeholder="Edad">
+<br><br>
+
+<input type="text" id="programa" placeholder="Programa">
+<br><br>
+
+<button onclick="registrar()">Registrar</button>
+
+<p id="mensaje"></p>
+
+<script>
+
+class Estudiante {
+
+    constructor(nombre, correo, edad, programa){
+        this.nombre = nombre;
+        this.correo = correo;
+        this.edad = edad;
+        this.programa = programa;
+    }
+
+    validar(){
+
+        if(this.nombre == "" || this.correo == "" || this.edad == "" || this.programa == ""){
+            return "Campos vacíos";
+        }
+
+        if(this.edad <= 14){
+            return "Edad inválida";
+        }
+
+        if(!this.correo.includes("@")){
+            return "Correo inválido";
+        }
+
+        return "Registro exitoso";
+    }
+}
+
+function registrar(){
+
+    let estudiante = new Estudiante(
+        document.getElementById("nombre").value,
+        document.getElementById("correo").value,
+        document.getElementById("edad").value,
+        document.getElementById("programa").value
+    );
+
+    document.getElementById("mensaje").innerHTML = estudiante.validar();
+}
+
+</script>
+
+</body>
+</html>
